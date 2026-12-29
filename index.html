@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Smart Study Planner for managing academic tasks">
+
+    <title>Smart Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">Study<span>Plan.</span></div>
+
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#add-task">Add Task</a></li>
+                <li><a href="#tasks">My Tasks</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome">
+
+            <div>
+                <p class="subtitle">STUDENT PRODUCTIVITY DASHBOARD</p>
+
+                <h1>Smart Study Planner</h1>
+
+                <p>
+                    Plan your studies, manage deadlines and
+                    achieve your academic goals.
+                </p>
+            </div>
+
+            <time id="current-date"></time>
+
+        </section>
+
+
+        <!-- Dashboard -->
+
+        <section id="dashboard">
+
+            <h2 class="section-title">Study Overview</h2>
+
+            <div class="stats-grid">
+
+                <article class="stat-card total">
+
+                    <p>Total Tasks</p>
+
+                    <output id="total-tasks">0</output>
+
+                    <span>All study activities</span>
+
+                </article>
+
+                <article class="stat-card completed">
+
+                    <p>Completed Tasks</p>
+
+                    <output id="completed-tasks">0</output>
+
+                    <span>Successfully finished</span>
+
+                </article>
+
+                <article class="stat-card pending">
+
+                    <p>Pending Tasks</p>
+
+                    <output id="pending-tasks">0</output>
+
+                    <span>Tasks to complete</span>
+
+                </article>
+
+            </div>
+
+
+            <!-- Progress Section -->
+
+            <article class="progress-card">
+
+                <div class="progress-heading">
+
+                    <h3>Overall Study Progress</h3>
+
+                    <output id="progress-percent">0%</output>
+
+                </div>
+
+                <progress id="study-progress"
+                          aria-label="Overall study progress"
+                          value="0" max="100">
+                    0%
+                </progress>
+
+                <p id="progress-message">
+                    Add your first task to get started.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Add New Task -->
+
+        <section id="add-task" class="panel">
+
+            <h2 class="section-title">Add New Study Task</h2>
+
+            <p class="description">
+                Organize your assignments and study activities.
+            </p>
+
+            <form id="task-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="task-name">Task Name</label>
+
+                        <input type="text"
+                               id="task-name"
+                               placeholder="Enter task name"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="subject">Subject</label>
+
+                        <input type="text"
+                               id="subject"
+                               list="subject-options"
+                               placeholder="Enter or select subject"
+                               maxlength="60"
+                               required>
+
+                        <datalist id="subject-options">
+                            <option value="Web Essentials">
+                            <option value="Python Programming">
+                            <option value="Data Structures">
+                            <option value="Database Management">
+                            <option value="Computer Networks">
+                            <option value="Mathematics">
+                            <option value="Other">
+                        </datalist>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="due-date">Due Date</label>
+
+                        <input type="date"
+                               id="due-date"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="priority">Priority</label>
+
+                        <select id="priority" required>
+
+                            <option value="">Select priority</option>
+
+                            <option value="High">High</option>
+
+                            <option value="Medium">Medium</option>
+
+                            <option value="Low">Low</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notes">Additional Notes</label>
+
+                    <textarea id="notes"
+                              rows="3"
+                              maxlength="300"
+                              placeholder="Add optional task details..."></textarea>
+
+                </div>
+
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="btn">
+                        + Add Task
+                    </button>
+
+                    <button type="reset" class="btn secondary">
+                        Clear Form
+                    </button>
+
+                </div>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Task List Section -->
+
+        <section id="tasks" class="panel">
+
+            <div class="task-header">
+
+                <h2 class="section-title">My Study Tasks</h2>
+
+                <div class="filter-group">
+
+                    <label for="filter">Filter:</label>
+
+                    <select id="filter">
+
+                        <option value="all">All Tasks</option>
+
+                        <option value="pending">Pending</option>
+
+                        <option value="completed">Completed</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div id="task-list" aria-live="polite"></div>
+
+            <p id="empty-message">
+                No study tasks yet. Add a task to get started!
+            </p>
+
+        </section>
+
+
+        <!-- Reusable Task Template -->
+
+        <template id="task-template">
+
+            <article class="task-card">
+
+                <div class="task-top">
+
+                    <h3 class="task-title"></h3>
+
+                    <span class="priority-badge"></span>
+
+                </div>
+
+                <p class="task-subject"></p>
+
+                <p class="task-date">
+                    Due: <time></time>
+                </p>
+
+                <p class="task-notes"></p>
+
+                <div class="task-actions">
+
+                    <button type="button" class="complete-btn">
+                        Mark Complete
+                    </button>
+
+                    <button type="button" class="delete-btn">
+                        Delete
+                    </button>
+
+                </div>
+
+            </article>
+
+        </template>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; <span id="year"></span>
+            Smart Study Planner. All Rights Reserved.
+        </p>
+
+        <a href="#dashboard">Back to Top ↑</a>
+
+    </footer>
+
+</body>
+
+</html>

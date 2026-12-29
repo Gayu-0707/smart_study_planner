@@ -1,0 +1,686 @@
+
+/* =====================================
+   GLOBAL STYLING
+   ===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #172554;
+    --blue: #2563eb;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #475569;
+    --border: #e2e8f0;
+    --green: #059669;
+    --orange: #d97706;
+    --red: #dc2626;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--primary);
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 4px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+
+/* =====================================
+   NAVIGATION BAR
+   ===================================== */
+
+header {
+    background: var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 28px;
+    color: white;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul a {
+    color: #dbeafe;
+    font-weight: 500;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: #67e8f9;
+}
+
+
+/* =====================================
+   WELCOME SECTION
+   ===================================== */
+
+.welcome {
+    background: linear-gradient(
+        120deg, #172554, #2563eb
+    );
+
+    color: white;
+    padding: 40px;
+    border-radius: 16px;
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.subtitle {
+    color: #bfdbfe;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.welcome p {
+    color: #dbeafe;
+}
+
+#current-date {
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =====================================
+   COMMON SECTION STYLING
+   ===================================== */
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.description {
+    color: var(--text);
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+
+/* =====================================
+   DASHBOARD STATISTICS
+   ===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card p {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.stat-card output {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 5px 0;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.completed {
+    border-left-color: var(--green);
+}
+
+.completed output {
+    color: var(--green);
+}
+
+.pending {
+    border-left-color: var(--orange);
+}
+
+.pending output {
+    color: var(--orange);
+}
+
+
+/* =====================================
+   STUDY PROGRESS
+   ===================================== */
+
+.progress-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 22px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+#progress-percent {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+progress {
+    display: block;
+    width: 100%;
+    height: 13px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e2e8f0;
+    color: var(--blue);
+}
+
+progress::-webkit-progress-bar {
+    background: #e2e8f0;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg, #2563eb, #06b6d4
+    );
+    border-radius: 10px;
+    transition: width 0.4s;
+}
+
+progress::-moz-progress-bar {
+    background: linear-gradient(
+        90deg, #2563eb, #06b6d4
+    );
+    border-radius: 10px;
+}
+
+#progress-message {
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   FORM SECTION
+   ===================================== */
+
+.panel {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    background: #f8fafc;
+    color: var(--primary);
+
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* =====================================
+   BUTTONS
+   ===================================== */
+
+.btn {
+    background: var(--blue);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.btn.secondary:hover {
+    background: #cbd5e1;
+}
+
+#message {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+    min-height: 22px;
+}
+
+#message.error {
+    color: var(--red);
+}
+
+
+/* =====================================
+   TASK LIST
+   ===================================== */
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.task-header h2 {
+    margin: 0;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#filter {
+    width: 155px;
+}
+
+#task-list {
+    display: grid;
+    gap: 15px;
+}
+
+.task-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    background: #f8fafc;
+    transition: 0.3s;
+}
+
+.task-card:hover {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.task-title {
+    color: var(--primary);
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.task-subject {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.task-date,
+.task-notes {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.task-notes {
+    white-space: pre-wrap;
+}
+
+
+/* =====================================
+   PRIORITY BADGES
+   ===================================== */
+
+.priority-badge {
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+}
+
+.priority-badge.high {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.priority-badge.medium {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.priority-badge.low {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.task-card.high {
+    border-left-color: var(--red);
+}
+
+.task-card.medium {
+    border-left-color: var(--orange);
+}
+
+.task-card.low {
+    border-left-color: var(--green);
+}
+
+
+/* =====================================
+   COMPLETED TASK STYLING
+   ===================================== */
+
+.task-card.done {
+    background: #f0fdf4;
+    border-left-color: var(--green);
+}
+
+.task-card.done .task-title {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.complete-btn,
+.delete-btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.complete-btn {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.complete-btn:hover {
+    background: #bbf7d0;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+#empty-message {
+    text-align: center;
+    color: #64748b;
+    padding: 45px 15px;
+}
+
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+    background: var(--primary);
+    color: #dbeafe;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #93c5fd;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        padding: 15px 5%;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-card output {
+        font-size: 34px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .progress-heading h3 {
+        font-size: 16px;
+    }
+
+    html {
+        scroll-padding-top: 130px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+    .stat-card:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+}
